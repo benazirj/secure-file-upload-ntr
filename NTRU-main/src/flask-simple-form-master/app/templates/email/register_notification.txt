@@ -1,0 +1,6 @@
+Dear {{user.first_name }}, {{ user.last_name}}
+Thank you for your registering to our flask-simple-form
+
+Sincerely,
+
+  ^^  flask-simple-form Team ^^

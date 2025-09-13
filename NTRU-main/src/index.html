@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Keys</title>
+</head>
+<body>
+    <h1>Save Keys</h1>
+    <form id="keysForm">
+        <label for="private_key">Private Key:</label><br>
+        <textarea id="private_key" name="private_key" rows="4" cols="50"></textarea><br>
+        <label for="public_key">Public Key:</label><br>
+        <textarea id="public_key" name="public_key" rows="4" cols="50"></textarea><br><br>
+        <button type="button" onclick="saveKeys()">Save Keys</button>
+    </form>
+
+    <script>
+        function saveKeys() {
+            var private_key = document.getElementById('private_key').value;
+            var public_key = document.getElementById('public_key').value;
+
+            var data = {
+                private_key: private_key,
+                public_key: public_key
+            };
+
+            fetch('/save_keys', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
